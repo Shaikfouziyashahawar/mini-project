@@ -9,12 +9,12 @@
  */
 
 export const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+    apiKey: "AIzaSyDMyJj_2o08Zst62jwvf0mPeT2NTaHJbrU",
+  authDomain: "mini-project-1-d8572.firebaseapp.com",
+  projectId: "mini-project-1-d8572",
+  storageBucket: "mini-project-1-d8572.firebasestorage.app",
+  messagingSenderId: "623672078750",
+  appId: "1:623672078750:web:17a9e52cb06314a91c268f"
 };
 
 const STORAGE_KEY = "iss_firebase_config";
