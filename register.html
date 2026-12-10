@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Internship Scam Shield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="auth-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Internship Scam Shield</strong>
+          <small>Fake Internship Detector</small>
+        </span>
+      </a>
+      <nav class="header-actions">
+        <a href="./index.html" class="btn btn-ghost">Home</a>
+        <a href="./login.html" class="btn btn-primary">Log In</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <h1>Create your account</h1>
+        <p>Sign up to protect yourself from fake internships and scam offers.</p>
+      </div>
+
+      <div id="firebaseSetupBanner" class="alert alert-warning hidden" role="status">
+        <div>
+          <strong>Firebase setup needed:</strong> Add your Firebase Web App config in
+          <code>js/firebase-config.js</code> or
+          <button type="button" id="openSetupModalBtn" class="inline-link-btn">paste config here</button>.
+        </div>
+      </div>
+
+      <div id="authError" class="alert alert-danger hidden" role="alert"></div>
+
+      <form id="registerForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="e.g. Ananya Sharma"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Student Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="At least 6 characters"
+              autocomplete="new-password"
+              minlength="6"
+              required
+            />
+            <button type="button" class="toggle-password" data-target="password" aria-label="Show password">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              minlength="6"
+              required
+            />
+            <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Show confirm password">
+              Show
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+          Create Account
+        </button>
+      </form>
+
+      <p class="auth-footer-text">
+        Already have an account? <a href="./login.html">Log in</a>
+      </p>
+    </div>
+  </main>
+
+  <div id="firebaseSetupModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="setupModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="setupModalTitle">Configure Firebase Web App</h2>
+        <button type="button" id="closeSetupModalBtn" class="icon-close" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-desc">
+        Paste your <code>firebaseConfig</code> JSON (or the object from Firebase Console &rarr; Project Settings).
+        Make sure <strong>Email/Password</strong> sign-in is enabled in Firebase Authentication.
+      </p>
+      <div id="setupModalError" class="alert alert-danger hidden" role="alert"></div>
+      <textarea
+        id="firebaseConfigInput"
+        rows="8"
+        placeholder='{
+  "apiKey": "...",
+  "authDomain": "your-app.firebaseapp.com",
+  "projectId": "your-app",
+  "storageBucket": "your-app.appspot.com",
+  "messagingSenderId": "...",
+  "appId": "..."
+}'
+      ></textarea>
+      <div class="modal-actions">
+        <button type="button" id="resetConfigBtn" class="btn btn-ghost">Reset Saved</button>
+        <button type="button" id="saveConfigBtn" class="btn btn-primary">Save &amp; Reload</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/auth-pages.js"></script>
+</body>
+</html>

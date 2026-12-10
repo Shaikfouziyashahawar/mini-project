@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Internship Scam Shield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="dashboard-body">
+  <!-- Auth Gate: shown until Firebase verifies user session -->
+  <div id="authGate" class="auth-gate" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <p>Verifying your session...</p>
+  </div>
+
+  <!-- Protected Dashboard Content (hidden until authenticated) -->
+  <div id="protectedApp" class="hidden">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Internship Scam Shield</strong>
+            <small>Student Safety Dashboard</small>
+          </span>
+        </a>
+
+        <div class="user-bar">
+          <div class="user-chip">
+            <span id="userAvatar" class="user-avatar" aria-hidden="true">S</span>
+            <div class="user-meta">
+              <strong id="userName">Student</strong>
+              <small id="userEmail">student@example.com</small>
+            </div>
+          </div>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Log Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <div class="container">
+        <section class="dashboard-intro">
+          <div>
+            <h1>Check an Internship or Job Offer</h1>
+            <p>
+              Paste the complete email, WhatsApp message, or job description below to scan for common
+              scam red flags.
+            </p>
+          </div>
+        </section>
+
+        <div class="dashboard-grid">
+          <!-- Left Column: Input Form -->
+          <section class="panel scanner-panel" aria-labelledby="scannerTitle">
+            <div class="panel-header">
+              <h2 id="scannerTitle">Offer Text Scanner</h2>
+              <span id="charCount" class="muted-tag">0 chars</span>
+            </div>
+
+            <div class="sample-row">
+              <span class="sample-label">Try a sample:</span>
+              <button type="button" class="chip-btn chip-safe" data-sample="safe">Safe Offer</button>
+              <button type="button" class="chip-btn chip-suspicious" data-sample="suspicious">Suspicious Offer</button>
+              <button type="button" class="chip-btn chip-fake" data-sample="fake">Fake Offer</button>
+            </div>
+
+            <div id="scannerError" class="alert alert-danger hidden" role="alert"></div>
+
+            <form id="detectorForm">
+              <label for="offerInput" class="sr-only">Paste job offer text</label>
+              <textarea
+                id="offerInput"
+                rows="11"
+                placeholder="Paste the internship offer, recruiter DM, email, salary details, and contact info here..."
+                required
+              ></textarea>
+
+              <div class="scanner-actions">
+                <button type="button" id="clearOfferBtn" class="btn btn-ghost">Clear</button>
+                <button type="submit" class="btn btn-primary">Analyze Offer</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right Column: Verdict & Red Flags -->
+          <section class="panel result-panel" aria-live="polite" aria-labelledby="resultPanelTitle">
+            <div class="panel-header">
+              <h2 id="resultPanelTitle">Detection Result</h2>
+            </div>
+
+            <div id="emptyResultState" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 8v4" />
+                  <path d="M12 16h.01" />
+                </svg>
+              </div>
+              <h3>Ready to scan</h3>
+              <p>
+                Paste a job offer on the left (or click one of the sample buttons) and press
+                <strong>Analyze Offer</strong> to see whether it is Safe, Suspicious, or Fake.
+              </p>
+            </div>
+
+            <div id="resultContent" class="hidden">
+              <div id="verdictBanner" class="verdict-banner">
+                <div class="verdict-top">
+                  <div>
+                    <span class="verdict-kicker">VERDICT</span>
+                    <h3 id="verdictLabel" class="verdict-label">Safe</h3>
+                  </div>
+                  <div class="score-badge">
+                    <span id="riskScoreValue">0</span><small>/100 Risk</small>
+                  </div>
+                </div>
+                <div class="risk-meter" aria-hidden="true">
+                  <div id="riskMeterFill" class="risk-meter-fill"></div>
+                </div>
+                <p id="verdictSummary" class="verdict-summary"></p>
+              </div>
+
+              <div class="result-section">
+                <h4>5 Core Red-Flag Checks</h4>
+                <div id="coreChecksGrid" class="checks-grid"></div>
+              </div>
+
+              <div id="redFlagsSection" class="result-section hidden">
+                <h4>Detected Red Flags</h4>
+                <ul id="redFlagsList" class="details-list"></ul>
+              </div>
+
+              <div id="greenFlagsSection" class="result-section hidden">
+                <h4>Positive Signals</h4>
+                <ul id="greenFlagsList" class="green-list"></ul>
+              </div>
+
+              <div class="result-section">
+                <h4>Recommended Next Steps</h4>
+                <ul id="adviceList" class="advice-list"></ul>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Recent Scan History -->
+        <section class="panel history-panel" aria-labelledby="historyTitle">
+          <div class="panel-header">
+            <h2 id="historyTitle">Your Recent Scans</h2>
+            <button type="button" id="clearHistoryBtn" class="btn btn-ghost btn-sm hidden">Clear History</button>
+          </div>
+          <div id="historyEmpty" class="history-empty">
+            No scans yet. Your analyzed offers will appear here so you can review them later.
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./js/dashboard.js"></script>
+</body>
+</html>
