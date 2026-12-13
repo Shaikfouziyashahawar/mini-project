@@ -10,3 +10,4 @@ const firebaseConfig = {
 export function getFirebaseConfig() { return firebaseConfig; }
 export function isFirebaseConfigured() { return firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_"); }
 export default firebaseConfig;
+export function clearSavedFirebaseConfig() { localStorage.removeItem("firebaseConfig"); }
